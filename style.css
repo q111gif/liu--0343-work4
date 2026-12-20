@@ -1,0 +1,278 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  background: #fff8ef;
+  color: #3d2b1f;
+  line-height: 1.6;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 6%;
+  background: linear-gradient(135deg, #ffe4c4, #fff3e0);
+  border-bottom: 2px solid #f1c89b;
+  flex-wrap: wrap;
+}
+
+.title-area h1 {
+  font-size: 30px;
+  color: #8b4513;
+}
+
+.title-area p {
+  margin-top: 4px;
+}
+
+.rule {
+  color: #b35c1e;
+  font-weight: bold;
+}
+
+.clock-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.clock {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(139, 69, 19, 0.25);
+}
+
+.clock-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #8b4513;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf8 60%, #f7e2c6 100%);
+}
+
+.clock-face::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed #d9a56c;
+  border-radius: 50%;
+}
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(0deg);
+  border-radius: 10px;
+}
+
+.hour {
+  width: 7px;
+  height: 45px;
+  background: #5c3317;
+}
+
+.minute {
+  width: 4px;
+  height: 62px;
+  background: #8b4513;
+}
+
+.second {
+  width: 2px;
+  height: 72px;
+  background: #e63946;
+}
+
+.center-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: #8b4513;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.digital {
+  text-align: center;
+  font-weight: bold;
+}
+
+.digital .time {
+  font-size: 24px;
+  color: #8b4513;
+  letter-spacing: 2px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  padding: 28px 6%;
+}
+
+h2 {
+  margin-bottom: 16px;
+  color: #8b4513;
+}
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.product-card {
+  background: #fff;
+  border: 2px solid #f1d0aa;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+}
+
+.product-emoji {
+  font-size: 58px;
+  margin-bottom: 8px;
+}
+
+.product-card h3 {
+  color: #7a3e12;
+}
+
+.product-desc {
+  min-height: 48px;
+  font-size: 14px;
+  color: #7a5c44;
+  margin: 8px 0;
+}
+
+.product-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #c05621;
+  margin-bottom: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.add-btn {
+  background: #d97706;
+  color: #fff;
+}
+
+.remove-btn {
+  background: #f3d4b5;
+  color: #7a3e12;
+}
+
+.cart-section {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(139, 69, 19, 0.1);
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.cart-table th,
+.cart-table td {
+  border-bottom: 1px solid #f1d0aa;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.cart-table th {
+  color: #8b4513;
+}
+
+.empty {
+  color: #999;
+  padding: 18px;
+}
+
+.summary {
+  background: #fff8ef;
+  border: 1px dashed #e2b985;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.summary p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+}
+
+.summary span {
+  font-weight: bold;
+}
+
+.hint {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+  color: #b35c1e;
+  font-weight: normal;
+  text-align: right;
+}
+
+.final {
+  border-top: 2px solid #e2b985;
+  padding-top: 12px;
+  font-size: 20px;
+  color: #c05621;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .product-list {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .clock-wrap {
+    flex-direction: column;
+  }
+}
